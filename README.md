@@ -20,3 +20,27 @@ Jihad ZAHAF
 ## Contribuer
 
 Consultez [CONTRIBUTING.md](CONTRIBUTING.md) avant d'ouvrir une pull request.
+
+## Installation (d?veloppement)
+
+Cr?er l'environnement virtuel :
+
+    python -m venv .venv
+
+Activer l'environnement :
+
+    .venv\Scripts\activate
+
+Installer les d?pendances :
+
+    python -m pip install -r requirements-dev.txt
+
+## Tests
+
+Ex?cuter tous les tests :
+
+    python -m pytest
+
+V?rifier la couverture (minimum 80 %) :
+
+    python -m pytest --cov=bibliotheque --cov-fail-under=80
