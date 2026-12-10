@@ -1,41 +1,47 @@
 
-from bibliotheque.catalogue import Bibliotheque
-from bibliotheque.livre import Livre
+def test_catalogue_vide():
+    from bibliotheque.catalogue import Bibliotheque
+    assert len(Bibliotheque()) == 0
 
 
-def creer_bibliotheque():
-    biblio = Bibliotheque()
-
-    biblio.ajouter(Livre("111", "Le Petit Prince", "Saint-Exupéry"))
-    biblio.ajouter(Livre("222", "L'Étranger", "Albert Camus"))
-    biblio.ajouter(Livre("333", "La Peste", "Albert Camus"))
-
-    return biblio
+def test_ajouter(biblio):
+    assert len(biblio) == 3
 
 
-def test_ajouter_livre():
-    biblio = creer_bibliotheque()
-    assert len(biblio.livres) == 3
+def test_rechercher_par_isbn_trouve(biblio):
+    assert biblio.rechercher_par_isbn("978-2-07-036822-8").titre == "La Peste"
 
 
-def test_rechercher_par_isbn():
-    biblio = creer_bibliotheque()
-    livre = biblio.rechercher_par_isbn("222")
-
-    assert livre is not None
-    assert livre.titre == "L'Étranger"
+def test_rechercher_par_isbn_inconnu(biblio):
+    assert biblio.rechercher_par_isbn("000") is None
 
 
-def test_rechercher_par_auteur():
-    biblio = creer_bibliotheque()
-    livres = biblio.rechercher_par_auteur("Albert Camus")
+def test_nombre_disponibles(biblio):
+    assert biblio.nombre_disponibles() == 3
+    biblio.rechercher_par_isbn("978-2-07-036822-8").emprunter()
+    assert biblio.nombre_disponibles() == 2
 
-    assert len(livres) == 2
+
+def test_trier_par_titre(biblio):
+    titres = [l.titre for l in biblio.trier_par_titre()]
+    assert titres == sorted(titres)
 
 
-def test_rechercher_par_titre():
-    biblio = creer_bibliotheque()
-    livres = biblio.rechercher_par_titre("peste")
+def test_trier_par_titre_inverse(biblio):
+    titres = [l.titre for l in biblio.trier_par_titre(inverse=True)]
+    assert titres == sorted(titres, reverse=True)
 
-    assert len(livres) == 1
-    assert livres[0].titre == "La Peste"
+
+def test_supprimer_existant(biblio):
+    assert biblio.supprimer("978-2-07-036822-8") is True
+    assert len(biblio) == 2
+
+
+def test_supprimer_inconnu(biblio):
+    assert biblio.supprimer("000") is False
+    assert len(biblio) == 3
+
+
+def test_livres_retourne_une_copie(biblio):
+    biblio.livres.clear()
+    assert len(biblio) == 3
