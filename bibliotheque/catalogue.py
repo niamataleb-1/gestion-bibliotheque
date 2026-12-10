@@ -1,5 +1,4 @@
-﻿
-class Bibliotheque:
+﻿class Bibliotheque:
     """Catalogue de livres."""
 
     def __init__(self):
@@ -30,22 +29,24 @@ class Bibliotheque:
     def rechercher_par_titre(self, mot):
         mot = mot.lower()
         return [
-            l for l in self._livres
-            if mot in l.titre.lower()
+            livre for livre in self._livres
+            if mot in livre.titre.lower()
         ]
 
     def nombre_disponibles(self):
-        return sum(1 for l in self._livres if l.disponible)
+        return sum(1 for livre in self._livres if livre.disponible)
+
+    def nombre_empruntes(self):
+        return len(self._livres) - self.nombre_disponibles()
 
     def trier_par_titre(self, inverse=False):
         return sorted(
             self._livres,
-            key=lambda l: l.titre,
+            key=lambda livre: livre.titre,
             reverse=inverse
         )
 
     def supprimer(self, isbn):
-        """Supprime le livre d'ISBN donné. Retourne True si un livre a été supprimé."""
         livre = self.rechercher_par_isbn(isbn)
 
         if livre is None:
