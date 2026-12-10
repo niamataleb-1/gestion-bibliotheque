@@ -33,8 +33,11 @@
             if mot in livre.titre.lower()
         ]
 
+    def livres_disponibles(self):
+        return [livre for livre in self._livres if livre.disponible]
+
     def nombre_disponibles(self):
-        return sum(1 for livre in self._livres if livre.disponible)
+        return len(self.livres_disponibles())
 
     def nombre_empruntes(self):
         return len(self._livres) - self.nombre_disponibles()
